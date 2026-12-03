@@ -50,6 +50,6 @@ public abstract class BasePage {
         WebElement checkbox = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
         if (!checkbox.isSelected()) {
             checkbox.sendKeys(Keys.SPACE);
-        }
-    }
+
+        }     }
 }
