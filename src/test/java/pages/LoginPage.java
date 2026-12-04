@@ -10,6 +10,7 @@ public class LoginPage extends BasePage {
     private final By passwordInput = By.id("input-password");
     private final By loginBtn = By.xpath("//button[@class=\"btn btn-primary\"]");
     private final By myAcc = By.xpath("//h2[@class=\"card-header h5\"]");
+    private final By errorMesage = By.cssSelector("#alert .alert-danger");
 
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -22,5 +23,8 @@ public class LoginPage extends BasePage {
      }
      public String getAccHead(){
         return getText(myAcc);
+     }
+     public String getErrorMesage(){
+        return getText(errorMesage);
      }
 }
