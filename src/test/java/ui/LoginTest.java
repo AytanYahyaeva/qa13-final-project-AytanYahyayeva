@@ -1,0 +1,44 @@
+package ui;
+
+import base.BaseTest;
+import org.testng.Assert;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
+import pages.LoginPage;
+import utils.TestDataUtil;
+
+public class LoginTest extends BaseTest {
+
+    @Test(groups = {"ui", "smoke"})
+    public void verifyLoginPageWithValidCredentials() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login(TestDataUtil.MAIL,TestDataUtil.PASSWORD);
+
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertEquals(loginPage.getAccHead(),"My Account",
+                "Page title must be My Account");
+        softAssert.assertTrue(driver.getCurrentUrl().contains("route=account/account"),
+                "User must be switch to Main page");
+        softAssert.assertAll();
+    }
+    @DataProvider
+    public Object [] invalidLogins(){
+        return new Object[][]{
+                {"ayten777@gmail.com", "wrongPass"},
+                {"wrongMail", "Ayten777"},
+                {"wrongMail", "wrongPass"}
+
+        };
+    }
+    @Test(dataProvider = "invalidLogins",groups = {"ui", "smoke"})
+    public void verifyLoginWithInvalidCredentials(String email,String password){
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login(email,password);
+
+    Assert.assertEquals(loginPage.getErrorMesage(),"Warning: No match for E-Mail Address and/or Password.",
+            "Error message must be displayed");
+        }
+
+
+}
