@@ -6,7 +6,9 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -52,4 +54,14 @@ public abstract class BasePage {
             checkbox.sendKeys(Keys.SPACE);
 
         }     }
+    protected void hover(By locator) {
+        WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        new Actions(driver).moveToElement(el).perform();
+    }
+
+    protected void selectByText(By locator, String text) {
+        WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        new Select(el).selectByVisibleText(text);
+    }
+
 }

@@ -36,9 +36,19 @@ public class LoginTest extends BaseTest {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login(email,password);
 
-    Assert.assertEquals(loginPage.getErrorMesage(),"Warning: No match for E-Mail Address and/or Password.",
-            "Error message must be displayed");
-        }
+        Assert.assertEquals(loginPage.getErrorMesage(),"Warning: No match for E-Mail Address and/or Password.",
+                "Error message must be displayed");
+    }
+
+    @Test(groups = {"ui","smoke"})
+    public void verifyLogOut(){
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login(TestDataUtil.MAIL, TestDataUtil.PASSWORD);
+        loginPage.logOut();
+
+        Assert.assertEquals(loginPage.getLogout(),"Account Logout",
+                "Account must be logout");
+    }
 
 
 }
