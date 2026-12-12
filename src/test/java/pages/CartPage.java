@@ -26,4 +26,7 @@ public class CartPage extends BasePage {
     public String getName(){
         return getText(actualProductName);
     }
+    public void gotoCheckout(){
+        click(checkoutBtn);
+    }
 }
