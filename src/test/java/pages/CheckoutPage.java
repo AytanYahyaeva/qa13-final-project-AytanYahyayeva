@@ -65,13 +65,13 @@ public class CheckoutPage extends BasePage{
         click(choose1Btn);
         click(flatShippingRadio);
         click(shippingContinueBtn);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(successAlert));
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(successAlert, "shipping method"));
     }
     public void choosePaymentMethod(){
         click(choose2Btn);
         click(flat2ShippingRadio);
         click(shipping2ContinueBtn);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(successAlert));
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(successAlert, "payment method"));
     }
     public double getShippingPrice() {
         String text = driver.findElement(shippingMethod).getAttribute("value");
@@ -93,5 +93,8 @@ public class CheckoutPage extends BasePage{
     }
     public double getProductPrice() {
         return Double.parseDouble(getText(priceProduct).replace("$", ""));
+    }
+    public boolean isMessageShown(String text) {
+        return wait.until(ExpectedConditions.textToBePresentInElementLocated(successAlert, text));
     }
 }

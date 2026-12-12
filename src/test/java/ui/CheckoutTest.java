@@ -19,7 +19,6 @@ public class CheckoutTest extends BaseTest {
         ProductPage productPage = new ProductPage(driver);
         productPage.productInfo();
         String expectedName = productPage.getProductName();
-
         productPage.addToCart();
         productPage.gotoCart();
 
@@ -31,13 +30,13 @@ public class CheckoutTest extends BaseTest {
         Assert.assertTrue(checkoutPage.getProductName().contains(expectedName));
 
         checkoutPage.fillAddress();
-        Assert.assertEquals(checkoutPage.getSuccessMessage(),"Success: You have changed shipping address!");
+        Assert.assertEquals(checkoutPage.getSuccessMessage(), "Success: You have changed shipping address!");
 
         checkoutPage.chooseShippingMethod();
-        Assert.assertEquals(checkoutPage.getSuccessMessage(),"Success: You have changed shipping address!");
+        Assert.assertEquals(checkoutPage.getSuccessMessage(), "Success: You have changed shipping method!");
 
         checkoutPage.choosePaymentMethod();
-        Assert.assertEquals(checkoutPage.getSuccessMessage(),"Success: You have changed shipping method!");
+        Assert.assertEquals(checkoutPage.getSuccessMessage(), "Success: You have changed payment method!");
 
         Assert.assertEquals(checkoutPage.getTotal(),
                 checkoutPage.getProductPrice() + checkoutPage.getShippingPrice());
