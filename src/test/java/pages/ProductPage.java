@@ -15,6 +15,12 @@ public class ProductPage extends BasePage{
     private final By cart = By.cssSelector("i.fas.fa-shopping-cart");
     private final By successMessage = By.cssSelector("#alert .alert-success");
 
+    private final By wishListBtn = By.xpath("//button[@aria-label=\"Add to Wish List\"]");
+    private By goToList = By.xpath("//a[@class=\"btn btn-secondary\"]");
+
+    private final By goTowishList = By.cssSelector("a.list-group-item[href*='account/wishlist']");
+    private final By succesMessageWishlist = By.xpath("//div[@class=\"toast-body\"]");
+
 
     public ProductPage(WebDriver driver) {
         super(driver);
@@ -41,5 +47,9 @@ public class ProductPage extends BasePage{
     }
     public void gotoCart(){
         click(cart);
+    }
+    public void goToWishList(){
+        click(wishListBtn);
+        click(goToList);
     }
 }
