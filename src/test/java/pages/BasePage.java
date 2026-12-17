@@ -53,7 +53,9 @@ public abstract class BasePage {
         if (!checkbox.isSelected()) {
             checkbox.sendKeys(Keys.SPACE);
 
-        }     }
+        }
+    }
+
     protected void hover(By locator) {
         WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
         new Actions(driver).moveToElement(el).perform();
@@ -62,6 +64,25 @@ public abstract class BasePage {
     protected void selectByText(By locator, String text) {
         WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
         new Select(el).selectByVisibleText(text);
+    }
+
+    public void goBack() {
+        driver.navigate().back();
+    }
+
+    public void goForward() {
+        driver.navigate().forward();
+    }
+
+    public String getPageTitle() {
+        return driver.getTitle();
+    }
+
+    public void waitForUrlContains(String part) {
+        wait.until(ExpectedConditions.urlContains(part));
+    }
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
     }
 
 }

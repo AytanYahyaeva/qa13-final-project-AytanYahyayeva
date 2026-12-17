@@ -49,16 +49,16 @@ public class CheckoutPage extends BasePage{
     }
     public void fillAddress(){
         click(newAddress);
-        type(firstNameInput, TestDataUtil.first_name);
-        type(lastNameInput,TestDataUtil.last_name);
-        type(companyInput,TestDataUtil.company);
-        type(address1Input,TestDataUtil.address_1);
-        type(address2Input,TestDataUtil.address_2);
-        type(cityInput,TestDataUtil.city);
-        type(postCodeInput,TestDataUtil.post_code);
-        selectByText(selectCountry,TestDataUtil.country);
+        type(firstNameInput, TestDataUtil.FIRST_NAME);
+        type(lastNameInput,TestDataUtil.LAST_NAME);
+        type(companyInput,TestDataUtil.COMPANY);
+        type(address1Input,TestDataUtil.ADDRESS_1);
+        type(address2Input,TestDataUtil.ADDRESS_2);
+        type(cityInput,TestDataUtil.CITY);
+        type(postCodeInput,TestDataUtil.POST_CODE);
+        selectByText(selectCountry,TestDataUtil.COUNTRY);
         wait.until(ExpectedConditions.elementToBeClickable(selectRegion));
-        selectByText(selectRegion,TestDataUtil.region);
+        selectByText(selectRegion,TestDataUtil.REGION);
         click(continueBtn);
     }
     public void chooseShippingMethod(){

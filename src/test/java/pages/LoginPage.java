@@ -38,6 +38,6 @@ public class LoginPage extends BasePage {
         return getText(pageHead);
     }
     public void waitForAccountPage() {
-        wait.until(ExpectedConditions.urlContains("route=account/account"));
+        waitForUrlContains("route=account/account");
     }
 }

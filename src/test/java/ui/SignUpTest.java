@@ -12,10 +12,11 @@ public class SignUpTest extends BaseTest {
         String email = TestDataUtil.generateUniqueEmail();
 
         SignUpPage signUpPage = new SignUpPage(driver);
-        signUpPage.registerUser("Aytan", "Yahyayeva", email, "Ayt1122");
+        signUpPage.registerUser(TestDataUtil.FIRST_NAME, TestDataUtil.LAST_NAME,
+                email, TestDataUtil.REG_PASSWORD);
 
-        Assert.assertEquals(signUpPage.getSuccessMessage(), "Your Account Has Been Created!");
+        Assert.assertEquals(signUpPage.getSuccessMessage(), "Your Account Has Been Created!",
+                "Success message must be displayed after registration");
 
-        signUpPage.clickContinue();
     }
 }

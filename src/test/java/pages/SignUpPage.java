@@ -12,11 +12,6 @@ public class SignUpPage extends BasePage {
     private final By privacyPolicy = By.cssSelector("#form-register input[name='agree']");
     private final By continueBtn = By.xpath("//button[@class=\"btn btn-primary\"]");
     private final By successMessage = By.cssSelector("#content h1");
-    private final By continueLink = By.cssSelector("#content a.btn.btn-primary");
-
-    public void clickContinue() {
-        click(continueLink);
-    }
 
     public SignUpPage(WebDriver driver) {
         super(driver);

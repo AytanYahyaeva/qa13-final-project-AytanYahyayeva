@@ -10,28 +10,28 @@ import utils.TestDataUtil;
 
 public class LoginTest extends BaseTest {
 
-    @Test(groups = {"ui", "smoke"})
-    public void verifyLoginPageWithValidCredentials() {
+    @Test(priority = 1,groups = {"ui", "smoke"})
+    public void verifyLoginWithValidCredentials() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login(TestDataUtil.MAIL,TestDataUtil.PASSWORD);
 
         SoftAssert softAssert = new SoftAssert();
         softAssert.assertEquals(loginPage.getAccHead(),"My Account",
                 "Page title must be My Account");
-        softAssert.assertTrue(driver.getCurrentUrl().contains("route=account/account"),
-                "User must be switch to Main page");
+        softAssert.assertTrue(loginPage.getCurrentUrl().contains("route=account/account"),
+                "User must be redirected to My Account page");
         softAssert.assertAll();
     }
     @DataProvider
-    public Object [] invalidLogins(){
+    public Object [][] invalidLogins(){
         return new Object[][]{
-                {"ayten777@gmail.com", "wrongPass"},
-                {"wrongMail", "Ayten777"},
+                {TestDataUtil.MAIL, "wrongPass"},
+                {"wrongMail", TestDataUtil.PASSWORD},
                 {"wrongMail", "wrongPass"}
 
         };
     }
-    @Test(dataProvider = "invalidLogins",groups = {"ui", "smoke"})
+    @Test(priority = 2,dataProvider = "invalidLogins",groups = {"ui", "smoke"})
     public void verifyLoginWithInvalidCredentials(String email,String password){
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login(email,password);
@@ -40,14 +40,14 @@ public class LoginTest extends BaseTest {
                 "Error message must be displayed");
     }
 
-    @Test(groups = {"ui","smoke"})
+    @Test(priority = 3,dependsOnMethods = "verifyLoginWithValidCredentials",groups = {"ui","smoke"})
     public void verifyLogOut(){
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login(TestDataUtil.MAIL, TestDataUtil.PASSWORD);
         loginPage.logOut();
 
         Assert.assertEquals(loginPage.getLogout(),"Account Logout",
-                "Account must be logout");
+                "Account must be loged out");
     }
 
 
