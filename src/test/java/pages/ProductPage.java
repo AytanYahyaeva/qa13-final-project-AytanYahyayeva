@@ -18,9 +18,6 @@ public class ProductPage extends BasePage{
     private final By wishListBtn = By.xpath("//button[@aria-label=\"Add to Wish List\"]");
     private By goToList = By.xpath("//a[@class=\"btn btn-secondary\"]");
 
-    private final By goTowishList = By.cssSelector("a.list-group-item[href*='account/wishlist']");
-    private final By succesMessageWishlist = By.xpath("//div[@class=\"toast-body\"]");
-
 
     public ProductPage(WebDriver driver) {
         super(driver);

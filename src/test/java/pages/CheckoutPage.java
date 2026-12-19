@@ -24,7 +24,6 @@ public class CheckoutPage extends BasePage{
     private final By choose1Btn = By.xpath("//button[@id=\"button-shipping-methods\"]");
     private final By flatShippingRadio = By.id("input-shipping-method-flat-flat");
     private final By shippingContinueBtn = By.id("button-shipping-method");
-//    private final By successAlert2 = By.cssSelector("#alert .alert-success");
 
     private final By choose2Btn = By.xpath("//button[@id=\"button-payment-methods\"]");
     private final By flat2ShippingRadio = By.id("input-payment-method-cod-cod");
