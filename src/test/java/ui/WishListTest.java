@@ -1,7 +1,6 @@
 package ui;
 
 import base.BaseTest;
-import com.sun.source.tree.AssertTree;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
@@ -20,17 +19,21 @@ public class WishListTest extends BaseTest {
         searchPage.search(keyword);
 
         WishListPage wishListPage = new WishListPage(driver);
-        wishListPage.SelectProduct();
+        wishListPage.selectProduct();
 
         ProductPage productPage = new ProductPage(driver);
         String expectedName = productPage.getProductName();
         String expectedPrice = productPage.getProductPrice();
-        String expectedQuantity = productPage.getProductQuantity();
+
         productPage.goToWishList();
 
         SoftAssert softAssert = new SoftAssert();
-        softAssert.assertEquals(wishListPage.getWishlistProductName(),expectedName);
-        softAssert.assertEquals(wishListPage.getWishlistProductPrice(),expectedPrice);
+        softAssert.assertEquals(wishListPage.getWishlistProductName(),expectedName,
+                "Wishlist product name must match");
+        softAssert.assertEquals(wishListPage.getWishlistProductPrice(),expectedPrice,
+                "Wishlist product price must match");
+        softAssert.assertAll();
+
 
     }
 
@@ -45,15 +48,19 @@ public class WishListTest extends BaseTest {
         searchPage.search(keyword);
 
         WishListPage wishListPage = new WishListPage(driver);
-        wishListPage.SelectProduct();
+        wishListPage.selectProduct();
 
         ProductPage productPage = new ProductPage(driver);
         productPage.goToWishList();
 
         wishListPage.deleteProductFromWishlist();
 
-        Assert.assertEquals(wishListPage.getLastSuccessMessage(),"My Wishlist");
-        Assert.assertEquals(wishListPage.getDeleteSuccessMessage(),"Success: You have removed an item from your wishlist");
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertEquals(wishListPage.getLastSuccessMessage(),"My Wishlist");
+        softAssert.assertEquals(wishListPage.getDeleteSuccessMessage(),"Success: You have removed an item from your wishlist",
+                "Delete success message must be displayed");
+        softAssert.assertAll();
+
     }
 
 }

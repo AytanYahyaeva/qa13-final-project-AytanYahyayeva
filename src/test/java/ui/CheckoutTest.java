@@ -13,35 +13,44 @@ public class CheckoutTest extends BaseTest {
         loginPage.login(TestDataUtil.MAIL, TestDataUtil.PASSWORD);
         loginPage.waitForAccountPage();
 
+        ProductPage productPage = new ProductPage(driver);
+        productPage.gotoCart();
+        CartPage cartPage = new CartPage(driver);
+        cartPage.removeProduct();
+
         SearchPage searchPage = new SearchPage(driver);
         searchPage.search("ipod");
 
-        ProductPage productPage = new ProductPage(driver);
         productPage.productInfo();
         String expectedName = productPage.getProductName();
         productPage.addToCart();
         productPage.gotoCart();
 
-        CartPage cartPage = new CartPage(driver);
         cartPage.gotoCheckout();
 
         CheckoutPage checkoutPage = new CheckoutPage(driver);
 
-        Assert.assertTrue(checkoutPage.getProductName().contains(expectedName));
+        Assert.assertTrue(checkoutPage.getProductName().contains(expectedName),
+                "Product name on checkout page must match the added product");
 
         checkoutPage.fillAddress();
-        Assert.assertEquals(checkoutPage.getSuccessMessage(), "Success: You have changed shipping address!");
+        Assert.assertEquals(checkoutPage.getSuccessMessage(), "Success: You have changed shipping address!",
+                "Shipping address success message must be displayed");
 
         checkoutPage.chooseShippingMethod();
-        Assert.assertEquals(checkoutPage.getSuccessMessage(), "Success: You have changed shipping method!");
+        Assert.assertEquals(checkoutPage.getSuccessMessage(), "Success: You have changed shipping method!",
+                "Shipping method success message must be displayed");
 
         checkoutPage.choosePaymentMethod();
-        Assert.assertEquals(checkoutPage.getSuccessMessage(), "Success: You have changed payment method!");
+        Assert.assertEquals(checkoutPage.getSuccessMessage(), "Success: You have changed payment method!",
+                "Payment method success message must be displayed");
 
         Assert.assertEquals(checkoutPage.getTotal(),
-                checkoutPage.getProductPrice() + checkoutPage.getShippingPrice());
+                checkoutPage.getProductPrice() + checkoutPage.getShippingPrice(),
+                "Total must equal product price plus shipping price");
 
         checkoutPage.clickConfirmOrder();
-        Assert.assertEquals(checkoutPage.getOrderTitle(), "Your order has been placed!");
+        Assert.assertEquals(checkoutPage.getOrderTitle(), "Your order has been placed!",
+                "Order must be placed successfully");
     }
 }

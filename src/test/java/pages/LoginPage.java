@@ -2,7 +2,6 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class LoginPage extends BasePage {
 
@@ -27,14 +26,14 @@ public class LoginPage extends BasePage {
     public String getAccHead(){
         return getText(myAcc);
     }
-    public String getErrorMesage(){
+    public String getErrorMessage(){
         return getText(errorMessage);
     }
 
     public void logOut(){
         click(logoutBtn);
     }
-    public String getLogout(){
+    public String getLogoutPageTitle(){
         return getText(pageHead);
     }
     public void waitForAccountPage() {

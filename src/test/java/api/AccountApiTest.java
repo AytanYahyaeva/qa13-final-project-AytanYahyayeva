@@ -1,19 +1,13 @@
 package api;
 import io.restassured.RestAssured;
-import io.restassured.parsing.Parser;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
-
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-
 import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.*;
-
 public class AccountApiTest {
 
     private final Map<String, String> user = new HashMap<>();
@@ -60,7 +54,7 @@ public class AccountApiTest {
     }
 
     @Test(groups = {"api", "smoke"}, dependsOnMethods = "verifyCreateAccount")
-    public void verifyLoginWithExistsCredentials() {
+    public void verifyLoginWithValidCredentials() {
         Response response = given()
                 .formParam("email", email)
                 .formParam("password", password)
@@ -75,6 +69,7 @@ public class AccountApiTest {
         Assert.assertEquals(json.getString("message"), "User exists!", "Message must be-User exists");
 
     }
+
     @Test(groups = {"api", "regression"}, dependsOnMethods = "verifyLoginWithValidCredentials")
     public void verifyUpdateAccount() {
         user.put("city", "Baku");
@@ -87,10 +82,10 @@ public class AccountApiTest {
 
         JsonPath json = new JsonPath(response.asString());
 
-        Assert.assertEquals(json.getInt("responseCode"), 200, "responseCode 200 ");
+        Assert.assertEquals(json.getInt("responseCode"), 200, "responseCode must be 200");
         Assert.assertEquals(json.getString("message"), "User updated!", "Message must be correct");
     }
-    @Test(groups = {"api", "smoke"}, dependsOnMethods = "verifyLoginWithValidCredentials")
+    @Test(groups = {"api", "smoke"}, dependsOnMethods = "verifyUpdateAccount")
     public void verifyDeleteExistAccount() {
         Response response = given()
                 .formParam("email", email)
@@ -104,5 +99,21 @@ public class AccountApiTest {
 
         Assert.assertEquals(json.getInt("responseCode"), 200, "ResponseCode must be 200");
         Assert.assertEquals(json.getString("message"), "Account deleted!", "Message must be-Account deleted!");
+    }
+
+    @Test(groups = {"api", "regression"})
+    public void verifyLoginWithInvalidCredentialsReturns404() {
+        Response response = given()
+                .formParam("email", "wrong@test.com")
+                .formParam("password", "wrongPassword")
+                .when().post("/verifyLogin")
+                .then()
+                .statusCode(200)
+                .extract().response();
+
+        JsonPath json = new JsonPath(response.asString());
+
+        Assert.assertEquals(json.getInt("responseCode"), 404, "responseCode must be 404");
+        Assert.assertEquals(json.getString("message"), "User not found!", "Message must match");
     }
 }
